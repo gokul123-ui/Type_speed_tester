@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎯 Your Results</h1>
+
+    <div class="result-card">
+        <p><strong>Time Taken:</strong> {{ time_taken }} seconds</p>
+        <p><strong>Typing Speed:</strong> {{ wpm }} WPM</p>
+        <p><strong>Accuracy:</strong> {{ accuracy }} %</p>
+    </div>
+
+    <a href="/">
+        <button>Try Again</button>
+    </a>
+</div>
+
+</body>
+</html>

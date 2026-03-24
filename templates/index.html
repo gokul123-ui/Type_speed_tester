@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Speed Test</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🚀 Typing Speed Test</h1>
+
+<form action="/result" method="POST">
+
+<select name="paragraph" id="paragraphSelect">
+{% for paragraph in paragraphs %}
+<option value="{{ paragraph }}">
+Paragraph {{ loop.index }}
+</option>
+{% endfor %}
+</select>
+
+<p id="selectedText" class="display-text"></p>
+
+<textarea
+name="typed_text"
+id="typedText"
+rows="6"
+placeholder="Start typing here..."
+required>
+</textarea>
+
+<input type="hidden" name="time_taken" id="timeTaken">
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+const select = document.getElementById("paragraphSelect");
+const display = document.getElementById("selectedText");
+const textarea = document.getElementById("typedText");
+const timeInput = document.getElementById("timeTaken");
+
+let startTime = null;
+
+/* Display paragraph */
+function updateText() {
+display.textContent = select.value;
+textarea.value = "";
+startTime = null;
+}
+
+select.addEventListener("change", updateText);
+window.onload = updateText;
+
+/* Start timer when typing starts */
+textarea.addEventListener("input", function() {
+if (!startTime) {
+startTime = new Date();
+}
+});
+
+/* Calculate time */
+document.querySelector("form").addEventListener("submit", function() {
+
+if (startTime) {
+
+const endTime = new Date();
+const timeTaken = (endTime - startTime) / 1000;
+
+timeInput.value = timeTaken;
+
+}
+
+});
+
+
+/* -------- SECURITY RESTRICTIONS -------- */
+
+/* Disable paste */
+textarea.addEventListener("paste", function(e) {
+e.preventDefault();
+alert("❌ Paste is not allowed in this typing test.");
+});
+
+/* Disable copy */
+document.addEventListener("copy", function(e) {
+e.preventDefault();
+alert("❌ Copy is not allowed.");
+});
+
+/* Disable Ctrl+C and Ctrl+V */
+document.addEventListener("keydown", function(e) {
+
+if (e.ctrlKey && (e.key === 'c' || e.key === 'v')) {
+
+e.preventDefault();
+alert("❌ Copy and Paste are disabled!");
+
+}
+
+});
+
+/* Disable right click */
+document.addEventListener("contextmenu", function(e) {
+e.preventDefault();
+});
+
+</script>
+
+</body>
+</html>
+
